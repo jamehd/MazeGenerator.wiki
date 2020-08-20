@@ -1,1 +1,7 @@
 MazeGenerator wiki!
+# Phương pháp dựa trên lý thuyết đồ thị
+Mê cung có thể tạo ra bằng cách bắt đầu với sự sắp xếp định trước của các ô với các vị trí tường giữa chúng. Sự sắp xếp định trước này có thể coi là một đồ thị liên thông với các cạnh đại diện cho các vị trí tường có thể có và các nút đại diện cho các ô. Mục đích của thuật toán tạo mê cung sau đó có thể coi là tạo một đồ thị con trong đó việc tìm ra một tuyến đường giữa 2 nút cụ thể là một thách thức.
+
+Nếu đồ thị con không được kết nối, thì sẽ có những vùng của đồ thị bị lãng phí vì chúng không đóng góp vào không gian tìm kiếm. Nếu biểu đồ chứa các vòng lặp, thì có thể có nhiều đường dẫn giữa các nút đã chọn. Do đó, việc tạo mê cung thường được hiểu là tạo một cây khung ngẫu nhiên. Các vòng lặp có thể gây ra nhầm lẫn cho những người giải mê cung, có thể được đưa vào bằng cách thêm các cạnh ngẫu nhiên vào kết quả suốt quá trình của thuật toán.
+
+Đầu tiên, máy tính tạo ra một biểu đồ phẳng ngẫu nhiên G được hiển thị bằng màu xanh làm và F giữa các ô được hiển thị bằng màu vàng. Thứ hai, máy tính đi qua F bằng cách sử dụng một thuật toán đã chọn, chẳng hạn Depth-First Search, tô màu đường dẫn là màu đỏ. Trong quá trình duyệt, bất cứ khi nào cạnh màu đỏ vượt qua cạnh màu xanh lam, cạnh màu xanh làm sẽ bị loại bỏ. Cuối cùng, khi tất cả đỉnh của F đã được thăm, F sẽ bị xóa và hai cạnh từ G, một cho lối vào và một cho lối ra cũng bị xóa.
